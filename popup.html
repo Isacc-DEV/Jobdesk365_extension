@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlyBid</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+      <div class="login-container">
+        <div class="login-brand">
+          <div class="brand-icon">🚀</div>
+          <h1 class="brand-name">FlyBid</h1>
+        </div>
+        <div class="login-header">
+          <h2>Sign in</h2>
+          <p>Welcome back - sign in to continue.</p>
+        </div>
+        <div class="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" />
+          </div>
+          <div id="login-error" class="error-message"></div>
+          <button id="login-btn" class="btn btn-primary">Sign in</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Screen -->
+    <div id="main-screen" class="screen hidden">
+      <div class="main-header">
+        <div class="main-header-content">
+          <div class="main-brand">
+            <span class="main-brand-icon">🚀</span>
+            <span class="main-brand-name">FlyBid</span>
+          </div>
+          <button id="logout-btn" class="logout-btn" title="Logout">Logout</button>
+        </div>
+      </div>
+      <div class="main-content">
+        <!-- Profile Selection and Autofill -->
+        <div class="profile-autofill-section">
+          <div class="profile-selector-wrapper">
+            <label for="profile-select" class="profile-label">Profile</label>
+            <select id="profile-select" class="profile-select">
+              <option value="">Select Profile</option>
+            </select>
+          </div>
+          <button id="check-btn" class="check-btn" disabled>Check</button>
+          <button id="autofill-btn" class="autofill-btn" disabled>Autofill</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button id="tab-profile" class="tab-btn active">Profile Info</button>
+          <button id="tab-base-resume" class="tab-btn">Base Resume</button>
+          <button id="tab-generate" class="tab-btn">Generate Resume</button>
+        </div>
+
+        <!-- Profile Info Tab -->
+        <div id="tab-content-profile" class="tab-content active">
+          <div id="profile-info-content" class="profile-info-content">
+            <div class="empty-state">Select a profile to view information</div>
+          </div>
+        </div>
+
+        <!-- Base Resume Tab -->
+        <div id="tab-content-base-resume" class="tab-content">
+          <div id="resumes-content" class="resumes-content">
+            <div class="empty-state">Select a profile to view base resume</div>
+          </div>
+        </div>
+
+        <!-- Generate Resume Tab -->
+        <div id="tab-content-generate" class="tab-content">
+          <div class="generate-resume-section">
+            <label for="job-description-input" class="section-label">Job Description</label>
+            <textarea id="job-description-input" class="job-description-input" placeholder="Paste the job description here..." rows="5"></textarea>
+            <button id="generate-resume-btn" class="generate-resume-btn" disabled>Generate Resume</button>
+          </div>
+
+          <div id="resume-result" class="resume-result hidden">
+            <div class="resume-result-header">
+              <h4>Generated Resume</h4>
+              <button id="close-resume-result" class="btn-icon-small">✕</button>
+            </div>
+            <div id="resume-result-content" class="resume-result-content"></div>
+          </div>
+
+          <div class="qa-section">
+            <label for="question-input" class="section-label">Questions</label>
+            <div class="qa-input-row">
+              <input id="question-input" class="question-input" type="text" placeholder="Ask a question about this resume..." />
+              <button id="get-answer-btn" class="btn-small qa-btn" disabled>Get Answer</button>
+            </div>
+            <div id="answer-result" class="answer-result">Result will appear here.</div>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div id="message" class="message"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
